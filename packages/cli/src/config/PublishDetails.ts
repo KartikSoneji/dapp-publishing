@@ -319,7 +319,7 @@ const getAndroidDetails = async (
   developerOverridenLocales: [string]
 ): Promise<AndroidDetails> => {
   try {
-    const { stdout } = await runExec(`${aaptDir}/aapt2 dump badging "${apkPath}"`);
+    const { stdout } = await runExec(`${path.join(aaptDir, "aapt2")} dump badging "${apkPath}"`);
 
     const appPackage = new RegExp(
       AaptPrefixes.packagePrefix + AaptPrefixes.quoteRegex
@@ -408,7 +408,7 @@ const getAndroidDetails = async (
 };
 
 export const extractCertFingerprint = async (aaptDir: string, apkPath: string): Promise<string> => {
-  const { stdout } = await runExec(`${aaptDir}/apksigner verify --print-certs -v "${apkPath}"`);
+  const { stdout } = await runExec(`${path.join(aaptDir, "apksigner")} verify --print-certs -v "${apkPath}"`);
 
   const regex = /Signer #1 certificate SHA-256 digest:\s*([a-fA-F0-9]+)/;
   const match = stdout.match(regex);
