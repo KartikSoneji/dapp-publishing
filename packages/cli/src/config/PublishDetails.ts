@@ -83,7 +83,7 @@ export const loadPublishDetailsWithChecks = async (
     throw new Error("Invalid path to APK file.");
   }
 
-  const developerOverridenLocales = config.release.android_details.locales
+  const developerOverridenLocales = config.release.android_details?.locales
 
   if (buildToolsDir) {
     config.release.android_details = await getAndroidDetails(
